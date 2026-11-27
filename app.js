@@ -343,7 +343,7 @@
       if (radio) radio.checked = true;
     } catch {
       busy(btn, false);
-      qNote.innerHTML = 'That didn\'t go through. Try again, or email <a href="mailto:George@unifiadvisory.co.uk">George@unifiadvisory.co.uk</a>.';
+      qNote.innerHTML = 'We couldn\'t save that just now. Try again, or email <a href="mailto:George@unifiadvisory.co.uk">George@unifiadvisory.co.uk</a>.';
       qNote.classList.add('is-error');
     }
   });
