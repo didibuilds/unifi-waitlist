@@ -188,12 +188,22 @@
 
   /* ---------- George ---------- */
   if (MOTION) {
+    const g = gsap.timeline({ scrollTrigger: { trigger: '.george', start: 'top 70%', once: true }, defaults: { ease: 'expo.out' } });
+    g.fromTo('.george-photo', { clipPath: 'inset(22% 8% 0% 8% round 28px)', y: 40 }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', y: 0, duration: 1.6 }, 0)
+      .fromTo('.george-photo img', { scale: 1.32 }, { scale: 1.12, duration: 1.9 }, 0)
+      .from('.george-photo figcaption', { y: 24, opacity: 0, duration: 1 }, 0.7);
     if (window.SplitText) {
       const s = SplitText.create('#h-george', { type: 'lines', linesClass: 'line', mask: 'lines', aria: 'auto' });
-      gsap.from(s.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.george-sec', start: 'top 65%' } });
+      g.from(s.lines, { yPercent: 110, duration: 1.1, stagger: 0.08 }, 0.15);
     }
-    gsap.from('.george-copy .lede, .rules li, .facts', { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.george-copy', start: 'top 70%' } });
-    gsap.fromTo('.george-photo', { yPercent: 10 }, { yPercent: -4, ease: 'none', scrollTrigger: { trigger: '.george-sec', start: 'top bottom', end: 'bottom top', scrub: true } });
+    g.from('.george-copy .lede', { y: 24, opacity: 0, duration: 1 }, 0.35)
+      .from('.rules li', { y: 24, opacity: 0, duration: 1, stagger: 0.09 }, 0.5)
+      .from('.facts span', { y: 16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.85);
+    $$('.facts b[data-count]').forEach((b, k) => {
+      const to = +b.dataset.count, dec = +(b.dataset.dec || 0), suf = b.dataset.suffix || '', o = { v: 0 };
+      g.to(o, { v: to, duration: 1.4, ease: 'power3.out', onUpdate: () => { b.textContent = o.v.toFixed(dec) + suf; } }, 0.9 + k * 0.08);
+    });
+    gsap.to('.george-photo img', { yPercent: -3, ease: 'none', scrollTrigger: { trigger: '.george-sec', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
   /* ---------- Reviews: typed quotes ---------- */
@@ -270,7 +280,7 @@
     ringGroups.push(g);
   }
   if (MOTION) {
-    const diag = () => Math.hypot(window.innerWidth, window.innerHeight) / Math.min(window.innerWidth * 0.56, window.innerHeight * 0.56, 460) * 1.08;
+    const diag = () => Math.hypot(window.innerWidth, window.innerHeight) / ($('.hole').offsetWidth || 300) * 1.08;
     gsap.set('.hole', { scale: 0.12 }); gsap.set('.tunnel-copy', { opacity: 0, scale: 0.9 });
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.tunnel', start: 'top top', end: () => '+=' + Math.round(window.innerHeight * 1.5), pin: '.tunnel-pin', scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true } });
     tl.to(svg, { scale: 2.6, duration: 1 }, 0)

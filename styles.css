@@ -464,7 +464,7 @@ html:not(.motion) .rv-typed::after{display:none}
 .rail-fill{position:absolute;left:4px;top:var(--t0,0);width:2px;height:var(--fh,0);border-radius:2px;background:var(--amber)}
 .rail i{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--ground);box-shadow:inset 0 0 0 2px var(--line);transition:background-color var(--t) var(--ease),box-shadow var(--t) var(--ease),transform var(--t) var(--ease)}
 .rail i.on{background:var(--amber);box-shadow:inset 0 0 0 2px var(--amber)}
-.rail i.cur{transform:scale(1.35);box-shadow:inset 0 0 0 2px var(--amber),0 0 0 4px rgba(249,181,23,.22)}
+.rail i.cur{transform:scale(1.4);box-shadow:inset 0 0 0 2px var(--amber)}
 @media (max-width:900px){.steps-wrap{padding-left:22px}}
 @media (max-width:560px){:root{--px:96px}}
 @media (max-height:760px) and (min-width:901px){
