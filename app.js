@@ -13,6 +13,7 @@
   let lenis = null;
   if (MOTION) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     if (window.SplitText) gsap.registerPlugin(SplitText);
     if (window.Lenis) {
       lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
@@ -218,12 +219,13 @@
   const typed = $('.rv-typed'), live = $('#rv-live'), nameEl = $('#rv-name'), countEl = $('#rv-count'), pauseBtn = $('#rv-pause');
   let ri = 0, typeTimer = null, nextTimer = null, rvPaused = !MOTION, rvVisible = false;
   const pad = (x) => String(x).padStart(2, '0');
-  const show = (i) => {
+  const show = (i, announce) => {
     ri = (i + REVIEWS.length) % REVIEWS.length;
     clearTimeout(typeTimer); clearTimeout(nextTimer);
     const [name, text] = REVIEWS[ri];
     const q = '“' + text + '”';
     nameEl.textContent = name; countEl.textContent = pad(ri + 1) + ' / ' + pad(REVIEWS.length);
+    live.setAttribute('aria-live', announce ? 'polite' : 'off');
     live.textContent = q + ' ' + name;
     if (!MOTION) { typed.textContent = q; return; }
     let c = 0;
@@ -243,12 +245,12 @@
     m.remove(); quoteBox.style.minHeight = max + 'px';
   };
   reserve(); window.addEventListener('resize', reserve); document.fonts && document.fonts.ready.then(reserve);
-  $('#rv-prev').addEventListener('click', () => show(ri - 1));
-  $('#rv-next').addEventListener('click', () => show(ri + 1));
+  $('#rv-prev').addEventListener('click', () => show(ri - 1, true));
+  $('#rv-next').addEventListener('click', () => show(ri + 1, true));
   const setRvPaused = (p) => { rvPaused = p; setIcon(pauseBtn, p ? 'play' : 'pause', p ? 'Play reviews' : 'Pause reviews'); if (p) clearTimeout(nextTimer); else show(ri + 1); };
   pauseBtn.addEventListener('click', () => setRvPaused(!rvPaused));
   if (!MOTION) setIcon(pauseBtn, 'play', 'Play reviews');
-  typed.textContent = '“' + REVIEWS[0][1] + '”'; nameEl.textContent = REVIEWS[0][0]; live.textContent = '';
+  typed.textContent = '“' + REVIEWS[0][1] + '”'; nameEl.textContent = REVIEWS[0][0]; live.setAttribute('aria-live', 'off'); live.textContent = '“' + REVIEWS[0][1] + '” ' + REVIEWS[0][0];
   let rvStarted = false;
   new IntersectionObserver(([e]) => {
     rvVisible = e.isIntersecting;

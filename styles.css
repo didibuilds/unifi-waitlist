@@ -348,7 +348,7 @@ h2{font-size:clamp(1.9rem,3.2vw,2.75rem);line-height:1.08;letter-spacing:-.035em
 .tunnel-pin{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;z-index:2}
 .rings{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
 .rings text{font-family:var(--f-display);font-weight:500;letter-spacing:.12em;fill:#3A5F92;text-transform:uppercase}
-.hole{position:absolute;left:50%;top:50%;width:min(56vmin,460px);aspect-ratio:1;border-radius:50%;background:var(--ground);transform:translate(-50%,-50%);will-change:transform}
+.hole{position:absolute;inset:0;margin:auto;width:min(56vmin,460px);height:min(56vmin,460px);border-radius:50%;background:var(--ground);will-change:transform}
 .tunnel-copy{position:relative;z-index:2;display:grid;justify-items:center;gap:22px;text-align:center;max-width:min(42vmin,340px);color:var(--ink)}
 .tunnel-copy h2{font-size:clamp(1.6rem,3.2vmin,2.2rem)}
 
@@ -489,3 +489,9 @@ html:not(.motion) .rv-typed::after{display:none}
 }
 @media (max-width:900px){.screen{min-height:0}}
 @media (max-width:420px){.slip{padding:8px}.slip b{letter-spacing:.04em;font-size:.6rem}.slip span{font-size:.56rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slip::after{top:6px;right:6px;width:14px;height:14px;background-size:8px}}
+@media (max-width:560px){
+  .hole{width:84vw;height:84vw}
+  .tunnel-copy{max-width:64vw;gap:16px}
+  .tunnel-copy h2{font-size:1.4rem}
+  .tunnel-copy .btn{--h:46px;padding:0 18px;font-size:.92rem}
+}
